@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Lecture Hall Booking System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+     
+        }
+
+        body {
+            background-color:burlywood;
+            color: #333;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color:burlywood;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 50px;
+            flex-wrap: wrap;
+        }
+
+            header h1 {
+                font-size: 20px;
+                letter-spacing: 1px;
+                text-align: left;
+            }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+            nav ul li a {
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+                transition: 0.3s;
+            }
+
+                nav ul li a:hover {
+                    color:gray;
+                }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background-image: url('lec4.jpeg'); /* your image name */
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color:burlywood;
+            text-shadow: 2px 2px 6px black;
+        }
+
+            .hero h1 {
+                font-size: 38px;
+                background: rgba(0, 0, 0, 0.5);
+                padding: 15px 30px;
+                border-radius: 10px;
+            }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            text-align: center;
+            padding: 60px 20px;
+            background-color:burlywood;
+        }
+
+            .about p {
+                max-width: 700px;
+                margin: auto;
+                line-height: 1.6;
+                font-size: 17px;
+            }
+
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background-color:burlywood;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>COLLEGE LECTURE HALL BOOKING SYSTEM</h1>
+        <nav>
+            <ul>
+                <li><a href="safa index.html">HOME</a></li>
+                <Li><a href="lecture-hall.html">LECTURE HALL</a></Li>
+                <li><a href="safa department.html">DEPARTMENT</a></li>
+                <li><a href="safa admin.html">ADMIN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to Lecture Hall Booking System</h1>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <p>
+            Book your lecture halls easily, efficiently, and without any hassle.
+            Our system ensures quick scheduling and smooth management for students and staff.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 College Lecture Hall Booking System | All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

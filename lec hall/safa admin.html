@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin – View All Lecture Hall Bookings</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: url('lec5.jpeg') no-repeat center center/cover;
+            color:black;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            backdrop-filter: blur(10px);
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: center
+        }
+
+        th {
+            background:black;
+            color:white;
+        }
+
+        .btn-clear {
+            background: #c62828;
+            color:white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 20px;
+            cursor: pointer
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color:white;
+            font-weight: 600
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Admin – View All Lecture Hall Bookings</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Department</th>
+                <th>Date</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Seats</th>
+            </tr>
+        </thead>
+        <tbody id="bookingTable">
+            <tr><td colspan="5">Loading...</td></tr>
+        </tbody>
+    </table>
+
+    <button class="btn-clear" onclick="clearBookings()">Clear All Bookings</button>
+    <br>
+    <a href="safa index.html">← Back to Home</a>
+
+
+    <script>
+// Load data
+function loadBookings() {
+  try {
+    return JSON.parse(localStorage.getItem("hallBookings") || "[]");
+  } catch (e) {
+    return [];
+  }
+}
+
+function displayBookings() {
+  const table = document.getElementById("bookingTable");
+  const bookList = loadBookings();
+
+  if (bookList.length === 0) {
+    table.innerHTML = `<tr><td colspan="5">No bookings yet</td></tr>`;
+    return;
+  }
+
+  table.innerHTML = ""; // clear table
+
+  bookList.forEach(b => {
+    table.innerHTML += `
+      <tr>
+        <td>${b.dept}</td>
+        <td>${b.date}</td>
+        <td>${b.start}</td>
+        <td>${b.end}</td>
+        <td>${b.seats}</td>
+      </tr>
+    `;
+  });
+}
+
+function clearBookings() {
+  if (confirm("Are you sure you want to delete all bookings?")) {
+    localStorage.removeItem("hallBookings");
+    displayBookings();
+  }
+}
+
+displayBookings();
+    </script>
+
+</body>
+</html>

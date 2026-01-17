@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments</title>
+
+    <style>
+        *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+        }
+    
+        body {
+            color: #333;
+            background: url('lec4.jpeg') no-repeat center center/cover;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: burlywood;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 50px;
+            flex-wrap: wrap;
+        }
+
+            header h1 {
+                font-size: 20px;
+                letter-spacing: 1px;
+                text-align: left;
+            }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+            nav ul li a {
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+                transition: 0.3s;
+            }
+
+                nav ul li a:hover {
+                    color: gray;
+                }
+
+
+        /* CARD */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+            .card {
+                background: white;
+                padding: 15px;
+                border-radius: 10px;
+                text-align: center;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            }
+
+                .card img {
+                    width: 100%;
+                    height: 160px;
+                    border-radius: 8px;''
+                }
+
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            border: none;
+            background: burlywood;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .dept-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 25px;
+        }
+
+        .dept {
+            background: rgba(0,0,0,0.45);
+            padding: 20px;
+            border-radius: 14px;
+            text-align: center;
+            transition: 0.3s;
+
+        }
+
+            .dept:hover {
+                background: rgba(0,0,0,0.65);
+                transform: translateY(-5px);
+            }
+
+            .dept h3 {
+                margin-bottom: 10px;
+                font-size: 22px;
+            }
+
+            .dept p {
+                font-size: 15px;
+                opacity: 0.9;
+            }
+
+            .dept a {
+                margin-top: 15px;
+                padding: 1px 22px;
+                border: none;
+                border-radius: 4px;
+                backdrop-filter: blur(10px);
+                color: #000;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+                .dept a:hover {
+                    background: gray;
+                }
+    </style>
+</head>
+<body>
+
+
+    <!-- Header -->
+    <header>
+        <h1>COLLEGE LECTURE HALL BOOKING SYSTEM</h1>
+        <nav>
+            <ul>
+                <li><a href="safa index.html">HOME</a></li>
+                <Li><a href="lecture-hall.html">LECTURE HALL</a></Li>
+                <li><a href="safa department.html">DEPARTMENT</a></li>
+                <li><a href="safa admin.html">ADMIN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="container">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+            <h3>HNDIT</h3>
+            <button onclick="openDept('HNDIT')">View Details</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644">
+            <h3>HNDA</h3>
+            <button onclick="openDept('HNDA')">View Details</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c">
+            <h3>HNDE</h3>
+            <button onclick="openDept('HNDE')">View Details</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df">
+            <h3>Communication Skills</h3>
+            <button onclick="openDept('CS')">View Details</button>
+        </div>
+
+    </div>
+
+    <script>
+    function openDept(dept) {
+            window.location.href = "dept-details.html?dept=" + dept;
+        }
+    </script>
+
+</body>
+</html>

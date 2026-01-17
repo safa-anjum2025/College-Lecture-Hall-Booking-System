@@ -1,0 +1,237 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book a Lecture Hall</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            color: #333;
+            background: url('lec1.jpeg') no-repeat center center/cover;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: burlywood;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 50px;
+            flex-wrap: wrap;
+        }
+
+            header h1 {
+                font-size: 20px;
+                letter-spacing: 1px;
+                text-align: left;
+            }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+            nav ul li a {
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+                transition: 0.3s;
+            }
+
+                nav ul li a:hover {
+                    color: gray;
+                }
+
+        /* CARD */
+        .card {
+            max-width: 380px;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            color: burlywood;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 1px;
+        }
+
+        button {
+            background: burlywood;
+            color: black;
+            border: none;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background: gray
+            }
+
+        .msg {
+            margin-top: 10px;
+            padding: 8px;
+            display: none;
+            border-radius: 5px;
+        }
+
+            .msg.ok {
+                background: #e6ffed;
+                color: #0b662f
+            }
+
+            .msg.err {
+                background: #fff0f0;
+                color: #7a1a1a
+            }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>COLLEGE LECTURE HALL BOOKING SYSTEM</h1>
+        <nav>
+            <ul>
+                <li><a href="safa index.html">HOME</a></li>
+                <li><a href="lecture-hall.html">LECTURE HALL</a></li>
+                <li><a href="safa department.html">DEPARTMENT</a></li>
+                <li><a href="safa admin.html">ADMIN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="card">
+        <h2>Lecture Hall Booking</h2>
+
+        <form id="bookingForm">
+
+            <label>Department</label>
+            <select id="dept" required>
+                <option value="">--Select--</option>
+                <option value="HNDIT">HNDIT</option>
+                <option value="HNDA">HNDA</option>
+                <option value="HNDE">HNDE</option>
+                <option value="Communication Skills">Communication Skills</option>
+            </select>
+
+            <label>Date</label>
+            <input type="date" id="date" required>
+
+            <label>Start Time</label>
+            <input type="time" id="start" required>
+
+            <label>End Time</label>
+            <input type="time" id="end" required>
+
+            <label>No of Seats</label>
+            <input type="number" id="seats" required>
+
+            <label>Lecture Hall / Lab</label>
+            <select id="place" required>
+                <option value="">--Select--</option>
+                <option value="Hall 1">Hall 1</option>
+                <option value="Hall 2">Hall 2</option>
+                <option value="Hall 3">Hall 3</option>
+                <option value="Lab A">Lab A</option>
+                <option value="Lab B">Lab B</option>
+            </select>
+
+            <button type="submit">Confirm Booking</button>
+            <div id="message" class="msg"></div>
+
+        </form>
+    </div>
+
+    <script>
+        /* Auto select department from URL */
+        const params = new URLSearchParams(window.location.search);
+        const deptFromURL = params.get("dept");
+        if (deptFromURL) {
+            document.getElementById("dept").value = deptFromURL;
+        }
+
+        /* Local Storage */
+        function loadBookings() {
+            return JSON.parse(localStorage.getItem("hallBookings") || "[]");
+        }
+        function saveBookings(data) {
+            localStorage.setItem("hallBookings", JSON.stringify(data));
+        }
+
+        /* Time overlap check */
+        function isOverlap(s1, e1, s2, e2) {
+            return (s1 < e2 && e1 > s2);
+        }
+
+        const form = document.getElementById("bookingForm");
+        const msg = document.getElementById("message");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const dept = document.getElementById("dept").value;
+            const date = document.getElementById("date").value;
+            const start = document.getElementById("start").value;
+            const end = document.getElementById("end").value;
+            const seats = document.getElementById("seats").value;
+            const place = document.getElementById("place").value;
+
+            if (!dept || !date || !start || !end || !seats || !place) {
+                return showMsg("❌ Please fill all fields", "err");
+            }
+
+            if (start >= end) {
+                return showMsg("❌ End time must be greater than start time", "err");
+            }
+
+            let bookings = loadBookings();
+
+            let clash = bookings.find(b =>
+                b.date === date &&
+                b.place === place &&
+                isOverlap(start, end, b.start, b.end)
+            );
+
+            if (clash) {
+                return showMsg("❌ Already booked for this time", "err");
+            }
+
+            bookings.push({ dept, date, start, end, seats, place });
+            saveBookings(bookings);
+
+            showMsg("✅ Booking Confirmed Successfully", "ok");
+            form.reset();
+        });
+
+        function showMsg(text, type) {
+            msg.textContent = text;
+            msg.className = "msg " + type;
+            msg.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
